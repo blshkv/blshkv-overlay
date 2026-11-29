@@ -1,0 +1,276 @@
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+CRATES="
+	aead@0.5.2
+	aes@0.8.4
+	aes-gcm@0.10.3
+	aes-gcm-siv@0.11.1
+	aho-corasick@1.1.5
+	android_system_properties@0.1.6
+	annotate-snippets@0.12.16
+	anstream@1.0.0
+	anstyle@1.0.14
+	anstyle-parse@1.0.0
+	anstyle-query@1.1.5
+	anstyle-wincon@3.0.11
+	anyhow@1.0.104
+	arc-swap@1.9.2
+	argon2@0.5.3
+	arraydeque@0.5.1
+	autocfg@1.5.1
+	base62@2.2.6
+	base64@0.22.1
+	base64@0.23.1
+	base64ct@1.8.3
+	bindgen@0.72.1
+	bitflags@1.3.2
+	bitflags@2.13.2
+	blake2@0.10.6
+	block-buffer@0.10.4
+	block-buffer@0.12.1
+	block-padding@0.3.3
+	block2@0.6.2
+	blowfish@0.9.1
+	bstr@1.13.1
+	bumpalo@3.20.3
+	byteorder@1.5.0
+	bytes@1.12.1
+	cbc@0.1.2
+	cc@1.8.0
+	cexpr@0.6.0
+	cfb-mode@0.8.2
+	cfg-if@1.0.5
+	chrono@0.4.45
+	cipher@0.4.4
+	clang-sys@1.9.1
+	clap@4.6.7
+	clap_builder@4.6.7
+	clap_derive@4.6.7
+	clap_lex@1.1.1
+	cmov@0.5.4
+	colorchoice@1.0.5
+	const-oid@0.10.2
+	core-foundation-sys@0.8.7
+	core_detect@1.0.0
+	cpufeatures@0.2.17
+	cpufeatures@0.3.1
+	crossbeam-deque@0.8.8
+	crossbeam-epoch@0.9.21
+	crossbeam-utils@0.8.23
+	crypto-common@0.1.7
+	crypto-common@0.2.2
+	ctr@0.9.2
+	ctutils@0.4.3
+	daemonix@0.1.0
+	defmt@1.1.1
+	defmt-macros@1.1.1
+	defmt-parser@1.0.0
+	digest@0.10.7
+	digest@0.11.3
+	either@1.19.0
+	encoding_rs@0.8.42
+	encoding_rs_io@0.1.8
+	env_filter@2.0.0
+	env_logger@0.11.11
+	equivalent@1.0.3
+	errno@0.3.14
+	fastrand@2.5.0
+	filetime@0.2.29
+	find-msvc-tools@0.1.14
+	fixedbitset@0.5.7
+	foldhash@0.1.5
+	foldhash@0.2.0
+	futures-core@0.3.34
+	futures-task@0.3.34
+	futures-util@0.3.34
+	generic-array@0.14.7
+	getrandom@0.2.17
+	getrandom@0.4.3
+	ghash@0.5.1
+	glob@0.3.4
+	globset@0.4.20
+	globwalk@0.8.1
+	granit-parser@1.3.0
+	hashbrown@0.15.5
+	hashbrown@0.17.1
+	heck@0.5.0
+	hmac@0.13.0
+	hybrid-array@0.4.15
+	iana-time-zone@0.1.65
+	iana-time-zone-haiku@0.1.2
+	ignore@0.4.33
+	indexmap@2.14.2
+	inout@0.1.4
+	is_terminal_polyfill@1.70.2
+	itertools@0.11.0
+	itertools@0.14.0
+	itoa@1.0.18
+	jiff@0.2.38
+	jiff-core@0.1.1
+	jiff-static@0.2.38
+	js-sys@0.3.106
+	libc@0.2.190
+	libloading@0.8.9
+	linux-raw-sys@0.12.1
+	log@0.4.34
+	memchr@2.8.3
+	minimal-lexical@0.2.1
+	multimap@0.10.1
+	multiversion_no_op@1.0.0
+	nohash-hasher@0.2.0
+	nom@7.1.3
+	normpath@1.5.2
+	ntapi@0.4.3
+	num-traits@0.2.19
+	objc2@0.6.5
+	objc2-core-foundation@0.3.2
+	objc2-encode@4.1.0
+	objc2-foundation@0.3.2
+	objc2-io-kit@0.3.2
+	objc2-local-authentication@0.3.2
+	once_cell@1.21.4
+	once_cell_polyfill@1.70.2
+	opaque-debug@0.3.1
+	password-hash@0.5.0
+	pbkdf2@0.13.0
+	petgraph@0.8.3
+	pin-project-lite@0.2.17
+	pkg-config@0.3.34
+	polyval@0.6.2
+	portable-atomic@1.15.0
+	portable-atomic-util@0.2.8
+	prettyplease@0.2.37
+	proc-macro2@1.0.107
+	prost@0.14.4
+	prost-build@0.14.4
+	prost-derive@0.14.4
+	prost-types@0.14.4
+	protoc-bin-vendored@3.3.0
+	protoc-bin-vendored-linux-aarch_64@3.3.0
+	protoc-bin-vendored-linux-ppcle_64@3.3.0
+	protoc-bin-vendored-linux-s390_64@3.3.0
+	protoc-bin-vendored-linux-x86_32@3.3.0
+	protoc-bin-vendored-linux-x86_64@3.3.0
+	protoc-bin-vendored-macos-aarch_64@3.3.0
+	protoc-bin-vendored-macos-x86_64@3.3.0
+	protoc-bin-vendored-win32@3.3.0
+	quick-xml@0.40.1
+	quote@1.0.47
+	r-efi@6.0.0
+	rand_core@0.6.4
+	regex@1.13.1
+	regex-automata@0.4.18
+	regex-syntax@0.8.11
+	rpassword@7.5.4
+	rtoolbox@0.0.6
+	rust-i18n@4.2.4
+	rust-i18n-macro@4.2.4
+	rust-i18n-support@4.2.4
+	rustc-hash@2.1.3
+	rustix@1.1.5
+	rustversion@1.0.23
+	same-file@1.0.6
+	scopeguard@1.2.0
+	serde@1.0.229
+	serde-saphyr@1.3.0
+	serde_core@1.0.229
+	serde_derive@1.0.229
+	serde_json@1.0.154
+	serde_spanned@0.6.9
+	sha1@0.11.0
+	sha2@0.11.1
+	shlex@1.3.0
+	shlex@2.0.1
+	simdutf8@0.1.5
+	siphasher@1.0.4
+	slab@0.4.12
+	smallvec@1.16.3
+	stable_deref_trait@1.2.1
+	strsim@0.11.1
+	subtle@2.6.1
+	syn@2.0.119
+	syn@3.0.9
+	sysinfo@0.39.6
+	tar@0.4.46
+	tempfile@3.27.0
+	thiserror@2.0.21
+	thiserror-impl@2.0.21
+	toml@0.8.23
+	toml_datetime@0.6.11
+	toml_edit@0.22.27
+	toml_write@0.1.2
+	triomphe@0.1.17
+	typed-fuse@0.9.0
+	typed-fuse-core@0.8.0
+	typed-fuse-sys@0.6.0
+	typenum@1.20.1
+	unicode-ident@1.0.27
+	unicode-width@0.2.2
+	universal-hash@0.5.1
+	utf8parse@0.2.2
+	version_check@0.9.5
+	walkdir@2.5.0
+	wasi@0.11.1+wasi-snapshot-preview1
+	wasm-bindgen@0.2.129
+	wasm-bindgen-macro@0.2.129
+	wasm-bindgen-macro-support@0.2.129
+	wasm-bindgen-shared@0.2.129
+	winapi@0.3.9
+	winapi-i686-pc-windows-gnu@0.4.0
+	winapi-util@0.1.11
+	winapi-x86_64-pc-windows-gnu@0.4.0
+	windows@0.62.2
+	windows-collections@0.3.2
+	windows-core@0.62.2
+	windows-future@0.3.2
+	windows-implement@0.60.2
+	windows-interface@0.59.3
+	windows-link@0.2.1
+	windows-numerics@0.3.1
+	windows-result@0.4.1
+	windows-strings@0.5.1
+	windows-sys@0.61.2
+	windows-threading@0.2.1
+	winnow@0.7.15
+	xattr@1.6.1
+	zeroize@1.9.1
+	zeroize_derive@1.5.0
+	zmij@1.0.23
+"
+
+RUST_MIN_VER="1.95"
+
+inherit cargo
+
+DESCRIPTION="An implementation of encrypted filesystem in user-space using FUSE"
+HOMEPAGE="https://vgough.github.io/encfs/ https://github.com/vgough/encfs"
+SRC_URI="
+	https://github.com/vgough/encfs/archive/refs/tags/v2.0.0-beta.11.tar.gz -> ${P}.gh.tar.gz
+	${CARGO_CRATE_URIS}
+"
+
+S="${WORKDIR}/encfs-2.0.0-beta.11"
+
+LICENSE="GPL-3 LGPL-3"
+# Crate licenses
+LICENSE+=" Apache-2.0 MIT Unicode-DFS-2016"
+SLOT="0"
+KEYWORDS="~amd64"
+
+DEPEND="sys-fs/fuse:0="
+RDEPEND="${DEPEND}"
+BDEPEND="llvm-core/clang"
+
+QA_FLAGS_IGNORED="
+	usr/bin/encfs
+	usr/bin/encfsctl
+	usr/bin/encfsr
+"
+
+src_install() {
+	cargo_src_install
+	dodoc README.md ChangeLog
+}
