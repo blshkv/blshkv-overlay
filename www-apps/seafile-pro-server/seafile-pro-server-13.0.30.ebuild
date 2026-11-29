@@ -26,6 +26,7 @@ IUSE="fuse +ldap mariadb mysql psd saml +thumbnail"
 RDEPEND="${PYTHON_DEPS}
 	$(python_gen_cond_dep '
 	=dev-python/django-5.2*[${PYTHON_USEDEP}]
+	=dev-python/django-redis-7*[${PYTHON_USEDEP}]
 	>=dev-python/pillow-13.0.0[${PYTHON_USEDEP}]
 	dev-python/pylibmc[${PYTHON_USEDEP}]
 	dev-python/django-simple-captcha[${PYTHON_USEDEP}]
