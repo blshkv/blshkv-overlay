@@ -37,7 +37,7 @@ RDEPEND="${PYTHON_DEPS}
 	psd? ( dev-python/psd-tools )
 	dev-python/django-pylibmc[${PYTHON_USEDEP}]
 	dev-python/pyjwt[${PYTHON_USEDEP}]
-	dev-python/cairosvg[${PYTHON_USEDEP}]
+	media-gfx/cairosvg[${PYTHON_USEDEP}]
 	dev-python/pytz[${PYTHON_USEDEP}]
 
 	dev-python/lxml[${PYTHON_USEDEP}]
