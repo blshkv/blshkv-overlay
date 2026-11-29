@@ -7,5 +7,6 @@
     <flag name="saml">Add SAML 2.0 authentication support</flag>
     <flag name="mariadb">mariadb support</flag>
     <flag name="mysql">mysql support</flag>
+    <flag name="thumbnail">Enable SVG and HEIF/HEIC image thumbnail generation</flag>
   </use>
 </pkgmetadata>

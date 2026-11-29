@@ -15,7 +15,7 @@ SRC_URI="https://plus.seafile.com/d/6e5297246c/files/?p=%2Fpro%2F${MY_P}&dl=1 ->
 LICENSE="seafile"
 SLOT="0"
 KEYWORDS="amd64"
-IUSE="fuse +ldap mariadb mysql psd saml"
+IUSE="fuse +ldap mariadb mysql psd saml +thumbnail"
 
 # https://manual.seafile.com/13.0/changelog/changelog-for-seafile-professional-server/
 #scikit-learn   │ ==1.7.*    │ missing
@@ -32,12 +32,14 @@ RDEPEND="${PYTHON_DEPS}
 
 	dev-python/jinja2[${PYTHON_USEDEP}]
 	=dev-python/sqlalchemy-2*[${PYTHON_USEDEP}]
-	dev-python/pillow-heif[${PYTHON_USEDEP}]
 	dev-python/pymysql[${PYTHON_USEDEP}]
 	psd? ( dev-python/psd-tools )
+	thumbnail? (
+		dev-python/pillow-heif[${PYTHON_USEDEP}]
+		media-gfx/cairosvg[${PYTHON_USEDEP}]
+	)
 	dev-python/django-pylibmc[${PYTHON_USEDEP}]
 	dev-python/pyjwt[${PYTHON_USEDEP}]
-	media-gfx/cairosvg[${PYTHON_USEDEP}]
 	dev-python/pytz[${PYTHON_USEDEP}]
 
 	dev-python/lxml[${PYTHON_USEDEP}]
