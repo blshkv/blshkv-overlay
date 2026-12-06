@@ -12,25 +12,25 @@ HOMEPAGE="https://github.com/aiogram/aiogram"
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="amd64 ~arm64 ~x86"
+KEYWORDS="amd64 ~arm64"
 IUSE="docs i18n fast proxy redis"
 RESTRICT="test"
 
 RDEPEND="
-	>=dev-python/magic-filter-1.0.12[${PYTHON_USEDEP}]
-	>=dev-python/aiohttp-3.9.0[${PYTHON_USEDEP}]
-	>=dev-python/pydantic-2.4.1[${PYTHON_USEDEP}] <dev-python/pydantic-2.15
+	>=dev-python/magic-filter-1.0.12[${PYTHON_USEDEP}] <dev-python/magic-filter-1.1
+	>=dev-python/aiohttp-3.9.0[${PYTHON_USEDEP}] <dev-python/aiohttp-3.15
+	>=dev-python/pydantic-2.8.0[${PYTHON_USEDEP}] <dev-python/pydantic-2.15
 	>=dev-python/aiofiles-23.2.1[${PYTHON_USEDEP}]
 	>=dev-python/certifi-2023.7.22[${PYTHON_USEDEP}]
-	>=dev-python/typing-extensions-4.7.0[${PYTHON_USEDEP}]
+	>=dev-python/typing-extensions-4.12.1[${PYTHON_USEDEP}]
 
 	fast? (
 		>=dev-python/uvloop-0.21.0[${PYTHON_USEDEP}]
-		>=dev-python/aiodns-3.0.0[${PYTHON_USEDEP}]
+		>=dev-python/aiodns-4.0.0[${PYTHON_USEDEP}]
 	)
 	i18n? ( >=dev-python/babel-2.13.0[${PYTHON_USEDEP}] )
-	proxy? ( >=dev-python/aiohttp-socks-0.8.3[${PYTHON_USEDEP}] )
-	redis? ( >=dev-python/redis-5.0.1[${PYTHON_USEDEP}]
+	proxy? ( >=dev-python/aiohttp-socks-0.10.1[${PYTHON_USEDEP}] <dev-python/aiohttp-socks-1.12.0 )
+	redis? ( >=dev-python/redis-6.2.0[${PYTHON_USEDEP}]
 		dev-python/hiredis[${PYTHON_USEDEP}] )
 	docs? (
 		dev-python/sphinx
