@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>blshkv@gmail.com</email>
+    <name>Anton Bolshakov</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">Bidsketch/signwell-sdk-python</remote-id>
+    <remote-id type="pypi">signwell-sdk-python</remote-id>
+  </upstream>
+</pkgmetadata>
