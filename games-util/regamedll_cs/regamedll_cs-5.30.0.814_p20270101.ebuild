@@ -4,7 +4,7 @@
 EAPI=8
 
 GITHUB_REPOSITORY="rehlds/ReGameDLL_CS"
-GITHUB_COMMIT="b0889847fe6d03898be88acc9e366660efb40ab5"
+GITHUB_COMMIT="57fd976c1e0e1d8a372a82321f3b206fb6acb19d"
 inherit github-archive cmake flag-o-matic
 
 DESCRIPTION="Enhanced version of the CS game DLL for HLDS"
